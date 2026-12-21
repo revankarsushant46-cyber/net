@@ -207,6 +207,16 @@ var tokenTests = []tokenTest{
 	},
 	// Raw text and RCDATA.
 	{
+		"escaped script less-than followed by a space",
+		"<script><!--< <script></script><p></script>",
+		"<script>$&lt;!--&lt; &lt;script&gt;&lt;/script&gt;&lt;p&gt;$</script>",
+	},
+	{
+		"escaped script end tag after a space",
+		"<script><!--< </script><p>",
+		"<script>$&lt;!--&lt; $</script>$<p>",
+	},
+	{
 		"basic raw text",
 		"<script><a></b></script>",
 		"<script>$&lt;a&gt;&lt;/b&gt;$</script>",

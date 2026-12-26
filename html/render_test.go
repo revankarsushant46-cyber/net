@@ -238,3 +238,31 @@ func TestRenderFosteredForeignContent(t *testing.T) {
 		}
 	}
 }
+
+func TestRenderVoidElementNamespace(t *testing.T) {
+	for _, input := range []string{
+		"<svg><link>text</link></svg>",
+		"<math><link>text</link></math>",
+	} {
+		doc, err := Parse(strings.NewReader(input))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var buf strings.Builder
+		if err := Render(&buf, doc); err != nil {
+			t.Errorf("Render(%q): %v", input, err)
+			continue
+		}
+		want := "<html><head></head><body>" + input + "</body></html>"
+		if got := buf.String(); got != want {
+			t.Errorf("Render(%q) = %q, want %q", input, got, want)
+		}
+	}
+
+	// In HTML, link is still a void element.
+	link := &Node{Type: ElementNode, Data: "link"}
+	link.AppendChild(&Node{Type: TextNode, Data: "text"})
+	if err := Render(&strings.Builder{}, link); err == nil {
+		t.Error("Render accepted an HTML link with children")
+	}
+}

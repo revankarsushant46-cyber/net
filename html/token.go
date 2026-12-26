@@ -1149,8 +1149,12 @@ loop:
 	return z.tt
 }
 
-// Raw returns the unmodified text of the current token. Calling Next, Token,
-// Text, TagName or TagAttr may change the contents of the returned slice.
+// Raw returns the unmodified text of the current token if called immediately
+// after Next. Token, Text, TagName and TagAttr may modify the token in place,
+// so calling Raw after any of them may return modified bytes.
+//
+// To keep the original text, copy the returned slice before calling any of
+// those methods or calling Next again.
 //
 // The token stream's raw bytes partition the byte stream (up until an
 // ErrorToken). There are no overlaps or gaps between two consecutive token's

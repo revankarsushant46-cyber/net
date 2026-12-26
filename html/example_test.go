@@ -35,3 +35,16 @@ func ExampleParse() {
 	// foo
 	// /bar/baz
 }
+
+func ExampleTokenizer_Raw() {
+	z := html.NewTokenizer(strings.NewReader("ABC\r\nDEF\r\nGHI\r\n"))
+	z.Next()
+
+	// Save the original bytes before Token normalizes line endings in place.
+	raw := string(z.Raw())
+	tok := z.Token()
+	fmt.Printf("%q\n%q\n", raw, tok.Data)
+	// Output:
+	// "ABC\r\nDEF\r\nGHI\r\n"
+	// "ABC\nDEF\nGHI\n"
+}
